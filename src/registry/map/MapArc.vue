@@ -1,5 +1,6 @@
 <script setup lang="ts" generic="T extends MapArcDatum = MapArcDatum">
 import MapLibreGL from "maplibre-gl";
+import type * as GeoJSON from "geojson";
 import { computed, onBeforeUnmount, watch, watchEffect, useId } from "vue";
 import { useMap } from "./composables";
 import {
@@ -65,25 +66,27 @@ const hitWidth = computed(() => {
   return Math.max(base + ARC_HIT_PADDING, ARC_HIT_MIN_WIDTH);
 });
 
-const geoJSON = computed(() => ({
-  type: "FeatureCollection" as const,
-  features: props.data.map((arc) => {
-    const { from, to, ...properties } = arc;
-    return {
-      type: "Feature" as const,
-      properties,
-      geometry: {
-        type: "LineString" as const,
-        coordinates: buildArcCoordinates(
-          from,
-          to,
-          props.curvature,
-          props.samples,
-        ),
-      },
-    };
+const geoJSON = computed<GeoJSON.FeatureCollection<GeoJSON.LineString>>(
+  () => ({
+    type: "FeatureCollection" as const,
+    features: props.data.map((arc) => {
+      const { from, to, ...properties } = arc;
+      return {
+        type: "Feature" as const,
+        properties,
+        geometry: {
+          type: "LineString" as const,
+          coordinates: buildArcCoordinates(
+            from,
+            to,
+            props.curvature,
+            props.samples,
+          ),
+        },
+      };
+    }),
   }),
-}));
+);
 
 // ---------------------------------------------------------------------------
 // Layer lifecycle pattern (verbatim from task-8-brief.md)
@@ -102,8 +105,7 @@ const teardown = () => {
 function addSourceAndLayers(m: MapLibreGL.Map) {
   m.addSource(sourceId, {
     type: "geojson",
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
-    data: geoJSON.value as any,
+    data: geoJSON.value,
     promoteId: "id",
   });
 
@@ -154,8 +156,7 @@ watchEffect(() => {
   const source = map.value.getSource(sourceId) as
     | MapLibreGL.GeoJSONSource
     | undefined;
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
-  source?.setData(geoJSON.value as any);
+  source?.setData(geoJSON.value);
 });
 
 // ---------------------------------------------------------------------------
