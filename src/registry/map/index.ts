@@ -6,5 +6,8 @@ export { default as MarkerPopup } from "./MarkerPopup.vue";
 export { default as MarkerTooltip } from "./MarkerTooltip.vue";
 export { default as MapPopup } from "./MapPopup.vue";
 export { default as MapControls } from "./MapControls.vue";
+export { default as MapRoute } from "./MapRoute.vue";
+export { default as MapArc } from "./MapArc.vue";
 export { useMap } from "./composables";
 export type { MapViewport, MapStyleOption, Theme } from "./utils";
+export type { MapArcDatum, MapArcEvent, MapArcLinePaint, MapArcLineLayout } from "./utils";

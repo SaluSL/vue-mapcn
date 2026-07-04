@@ -90,19 +90,45 @@ export const GEOJSON_DEFAULT_COLORS = {
   dark: { fill: "#404040", line: "#171717" },
 } satisfies Record<Theme, { fill: string; line: string }>;
 
+// Arc types (reference lines 1525–1550)
+export type MapArcLinePaint = NonNullable<MapLibreGL.LineLayerSpecification["paint"]>;
+export type MapArcLineLayout = NonNullable<MapLibreGL.LineLayerSpecification["layout"]>;
+
+/** A single arc to render inside <MapArc data={...}>. */
+export type MapArcDatum = {
+  /** Unique identifier for this arc. Required for hover state tracking and event payloads. */
+  id: string | number;
+  /** Start coordinate as [longitude, latitude]. */
+  from: [number, number];
+  /** End coordinate as [longitude, latitude]. */
+  to: [number, number];
+};
+
+/** Event payload passed to MapArc interaction callbacks. */
+export type MapArcEvent<T extends MapArcDatum = MapArcDatum> = {
+  /** The arc datum that was hovered or clicked. */
+  arc: T;
+  /** Longitude of the cursor at the time of the event. */
+  longitude: number;
+  /** Latitude of the cursor at the time of the event. */
+  latitude: number;
+  /** The underlying MapLibre mouse event for advanced use cases. */
+  originalEvent: MapLibreGL.MapMouseEvent;
+};
+
 // Arc constants
 export const DEFAULT_ARC_CURVATURE = 0.2;
 export const DEFAULT_ARC_SAMPLES = 64;
 export const ARC_HIT_MIN_WIDTH = 12;
 export const ARC_HIT_PADDING = 6;
 
-export const DEFAULT_ARC_PAINT = {
+export const DEFAULT_ARC_PAINT: MapArcLinePaint = {
   "line-color": "#4285F4",
   "line-width": 2,
   "line-opacity": 0.85,
 };
 
-export const DEFAULT_ARC_LAYOUT = {
+export const DEFAULT_ARC_LAYOUT: MapArcLineLayout = {
   "line-join": "round",
   "line-cap": "round",
 };

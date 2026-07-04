@@ -4,6 +4,8 @@ import BlankMap from "./pages/BlankMap.vue";
 import Markers from "./pages/Markers.vue";
 import Popups from "./pages/Popups.vue";
 import Controls from "./pages/Controls.vue";
+import Routes from "./pages/Routes.vue";
+import Arcs from "./pages/Arcs.vue";
 
 const routes = [
   { path: "/", component: BasicMap, meta: { label: "Basic Map" } },
@@ -11,6 +13,8 @@ const routes = [
   { path: "/markers", component: Markers, meta: { label: "Markers" } },
   { path: "/popups", component: Popups, meta: { label: "Popups" } },
   { path: "/controls", component: Controls, meta: { label: "Controls" } },
+  { path: "/routes", component: Routes, meta: { label: "Routes" } },
+  { path: "/arcs", component: Arcs, meta: { label: "Arcs" } },
 ];
 
 export const router = createRouter({
