@@ -38,7 +38,7 @@ watch(
     mapInstance.on("pitch", updateRotation);
     updateRotation();
   },
-  { immediate: true },
+  { immediate: true, flush: "post" },
 );
 
 onBeforeUnmount(() => {

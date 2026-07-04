@@ -1,5 +1,5 @@
 import { describe, expect, it, vi, beforeEach, afterEach } from "vitest";
-import { defineComponent, h, provide, shallowRef } from "vue";
+import { defineComponent, h, provide, shallowRef, nextTick } from "vue";
 import { mount } from "@vue/test-utils";
 import MapControls from "../MapControls.vue";
 import { MAP_INJECTION_KEY } from "../composables";
@@ -318,5 +318,27 @@ describe("CompassButton", () => {
     const events = offCalls.map((c: unknown[]) => c[0]);
     expect(events).toContain("rotate");
     expect(events).toContain("pitch");
+  });
+
+  it("updates compass transform when map has non-zero bearing and pitch at mount", async () => {
+    mockMap.getBearing.mockReturnValue(45);
+    mockMap.getPitch.mockReturnValue(30);
+
+    const map = shallowRef<any>(null);
+    const Wrapper = makeWrapper(map);
+    const wrapper = mount(Wrapper, {
+      slots: {
+        default: () => h(MapControls, { showZoom: false, showCompass: true }),
+      },
+    });
+
+    map.value = mockMap;
+    await nextTick();
+    await new Promise((r) => setTimeout(r, 0));
+
+    const compassSvg = wrapper.find("svg");
+    expect(compassSvg.exists()).toBe(true);
+    const transform = (compassSvg.element as SVGSVGElement).style.transform;
+    expect(transform).toBe("rotateX(30deg) rotateZ(-45deg)");
   });
 });
