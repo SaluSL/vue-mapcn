@@ -14,29 +14,32 @@ let updateRotation: (() => void) | null = null;
 let currentMap: { off: (event: string, fn: () => void) => void } | null = null;
 
 watch(
-  map,
-  (mapInstance) => {
-    // Clean up previous listeners
-    if (updateRotation && currentMap) {
-      currentMap.off("rotate", updateRotation);
-      currentMap.off("pitch", updateRotation);
+  [map, compassRef],
+  ([mapInstance]) => {
+    if (mapInstance !== currentMap) {
+      // Clean up listeners on the previous map instance
+      if (updateRotation && currentMap) {
+        currentMap.off("rotate", updateRotation);
+        currentMap.off("pitch", updateRotation);
+      }
+      updateRotation = null;
+      currentMap = null;
+
+      if (mapInstance) {
+        currentMap = mapInstance;
+        updateRotation = () => {
+          if (!compassRef.value) return;
+          const bearing = mapInstance.getBearing();
+          const pitch = mapInstance.getPitch();
+          compassRef.value.style.transform = `rotateX(${pitch}deg) rotateZ(${-bearing}deg)`;
+        };
+
+        mapInstance.on("rotate", updateRotation);
+        mapInstance.on("pitch", updateRotation);
+      }
     }
-    updateRotation = null;
-    currentMap = null;
 
-    if (!mapInstance) return;
-
-    currentMap = mapInstance;
-    updateRotation = () => {
-      if (!compassRef.value) return;
-      const bearing = mapInstance.getBearing();
-      const pitch = mapInstance.getPitch();
-      compassRef.value.style.transform = `rotateX(${pitch}deg) rotateZ(${-bearing}deg)`;
-    };
-
-    mapInstance.on("rotate", updateRotation);
-    mapInstance.on("pitch", updateRotation);
-    updateRotation();
+    updateRotation?.();
   },
   { immediate: true, flush: "post" },
 );

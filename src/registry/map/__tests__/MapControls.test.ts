@@ -324,7 +324,10 @@ describe("CompassButton", () => {
     mockMap.getBearing.mockReturnValue(45);
     mockMap.getPitch.mockReturnValue(30);
 
-    const map = shallowRef<any>(null);
+    // Map is already available BEFORE the component mounts — the immediate
+    // watcher run happens before the template ref is populated, so the
+    // update must re-fire post-render.
+    const map = shallowRef<any>(mockMap);
     const Wrapper = makeWrapper(map);
     const wrapper = mount(Wrapper, {
       slots: {
@@ -332,9 +335,7 @@ describe("CompassButton", () => {
       },
     });
 
-    map.value = mockMap;
     await nextTick();
-    await new Promise((r) => setTimeout(r, 0));
 
     const compassSvg = wrapper.find("svg");
     expect(compassSvg.exists()).toBe(true);
