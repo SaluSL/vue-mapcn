@@ -127,3 +127,15 @@
     @apply font-sans;
     }
 }
+
+/* Map registry item CSS contract — strips maplibre's default popup chrome so
+   the styled popup body from MarkerPopup/MapPopup/MarkerTooltip renders clean.
+   Ports upstream mapcn's globals.css overrides (registry `css` key). */
+@layer base {
+  .maplibregl-popup-content {
+    @apply rounded-none! bg-transparent! p-0! shadow-none!;
+  }
+  .maplibregl-popup-tip {
+    @apply hidden!;
+  }
+}
