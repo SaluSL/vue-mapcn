@@ -5,5 +5,6 @@ export { default as MarkerLabel } from "./MarkerLabel.vue";
 export { default as MarkerPopup } from "./MarkerPopup.vue";
 export { default as MarkerTooltip } from "./MarkerTooltip.vue";
 export { default as MapPopup } from "./MapPopup.vue";
+export { default as MapControls } from "./MapControls.vue";
 export { useMap } from "./composables";
 export type { MapViewport, MapStyleOption, Theme } from "./utils";
