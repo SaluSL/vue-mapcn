@@ -14,6 +14,7 @@ const navLinks = [
   { to: "/", label: "Basic Map" },
   { to: "/blank", label: "Blank Map" },
   { to: "/markers", label: "Markers" },
+  { to: "/popups", label: "Popups" },
 ];
 </script>
 
