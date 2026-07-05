@@ -9,6 +9,7 @@ import Arcs from "./pages/Arcs.vue";
 import GeoJson from "./pages/GeoJson.vue";
 import Clusters from "./pages/Clusters.vue";
 import ControlledViewport from "./pages/ControlledViewport.vue";
+import StoreLocatorPage from "./pages/blocks/StoreLocatorPage.vue";
 
 const routes = [
   { path: "/", component: BasicMap, meta: { label: "Basic Map" } },
@@ -21,6 +22,7 @@ const routes = [
   { path: "/geojson", component: GeoJson, meta: { label: "GeoJSON" } },
   { path: "/clusters", component: Clusters, meta: { label: "Clusters" } },
   { path: "/controlled", component: ControlledViewport, meta: { label: "Controlled Viewport" } },
+  { path: "/blocks/store-locator", component: StoreLocatorPage, meta: { label: "Store Locator" } },
 ];
 
 export const router = createRouter({

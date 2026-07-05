@@ -22,6 +22,10 @@ const navLinks = [
   { to: "/clusters", label: "Clusters" },
   { to: "/controlled", label: "Controlled Viewport" },
 ];
+
+const blockLinks = [
+  { to: "/blocks/store-locator", label: "Store Locator" },
+];
 </script>
 
 <template>
@@ -41,6 +45,22 @@ const navLinks = [
       >
         {{ link.label }}
       </RouterLink>
+
+      <div class="mt-4 pt-4 border-t border-sidebar-border">
+        <div class="mb-1 px-3 text-xs font-semibold text-sidebar-foreground/50 uppercase tracking-wide">
+          Blocks
+        </div>
+        <RouterLink
+          v-for="link in blockLinks"
+          :key="link.to"
+          :to="link.to"
+          class="rounded-md px-3 py-2 text-sm text-sidebar-foreground hover:bg-sidebar-accent hover:text-sidebar-accent-foreground transition-colors"
+          active-class="bg-sidebar-accent text-sidebar-accent-foreground font-medium"
+          exact-active-class="bg-sidebar-accent text-sidebar-accent-foreground font-medium"
+        >
+          {{ link.label }}
+        </RouterLink>
+      </div>
 
       <div class="mt-auto pt-4 border-t border-sidebar-border">
         <button
