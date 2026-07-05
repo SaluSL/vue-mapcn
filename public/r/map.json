@@ -8,6 +8,9 @@
     "maplibre-gl",
     "@lucide/vue"
   ],
+  "devDependencies": [
+    "@types/geojson"
+  ],
   "css": {
     "@layer base": {
       ".maplibregl-popup-content": {
