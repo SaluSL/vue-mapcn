@@ -11,6 +11,7 @@ import Clusters from "./pages/Clusters.vue";
 import ControlledViewport from "./pages/ControlledViewport.vue";
 import StoreLocatorPage from "./pages/blocks/StoreLocatorPage.vue";
 import DeliveryTrackerPage from "./pages/blocks/DeliveryTrackerPage.vue";
+import UptimeMonitorPage from "./pages/blocks/UptimeMonitorPage.vue";
 
 const routes = [
   { path: "/", component: BasicMap, meta: { label: "Basic Map" } },
@@ -25,6 +26,7 @@ const routes = [
   { path: "/controlled", component: ControlledViewport, meta: { label: "Controlled Viewport" } },
   { path: "/blocks/store-locator", component: StoreLocatorPage, meta: { label: "Store Locator" } },
   { path: "/blocks/delivery-tracker", component: DeliveryTrackerPage, meta: { label: "Delivery Tracker" } },
+  { path: "/blocks/uptime-monitor", component: UptimeMonitorPage, meta: { label: "Uptime Monitor" } },
 ];
 
 export const router = createRouter({

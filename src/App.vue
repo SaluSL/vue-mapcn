@@ -26,6 +26,7 @@ const navLinks = [
 const blockLinks = [
   { to: "/blocks/store-locator", label: "Store Locator" },
   { to: "/blocks/delivery-tracker", label: "Delivery Tracker" },
+  { to: "/blocks/uptime-monitor", label: "Uptime Monitor" },
 ];
 </script>
 
