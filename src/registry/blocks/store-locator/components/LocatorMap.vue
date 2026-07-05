@@ -72,7 +72,7 @@ watch(
               )
             "
           >
-            <MapPin :class="cn(store.id === selectedId ? 'size-4' : 'size-3.5')" />
+            <MapPin :class="cn(store.id === selectedId ? 'size-4.5' : 'size-3.5')" />
           </div>
         </MarkerContent>
         <MarkerTooltip :offset="24" class="bg-foreground text-background">

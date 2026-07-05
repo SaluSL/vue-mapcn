@@ -39,6 +39,7 @@ watch(
     if (!id) return;
     itemRefs.get(id)?.scrollIntoView({ block: "nearest", behavior: "smooth" });
   },
+  { immediate: true },
 );
 </script>
 
