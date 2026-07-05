@@ -3,7 +3,7 @@ import { computed, onBeforeUnmount, onMounted, ref } from "vue";
 import { Clock3, House, RotateCcw, Store, Truck, UserRound, Utensils } from "@lucide/vue";
 
 import { Map, MapMarker, MapRoute, MarkerContent } from "@/registry/map";
-import { useResolvedTheme } from "@/registry/map/composables";
+import { useResolvedTheme } from "@/registry/map";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
