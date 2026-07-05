@@ -1,4 +1,5 @@
 import MapLibreGL from "maplibre-gl";
+import type * as GeoJSON from "geojson";
 
 // Types
 export type Theme = "light" | "dark";
@@ -89,6 +90,29 @@ export const GEOJSON_DEFAULT_COLORS = {
   light: { fill: "#d4d4d4", line: "#ffffff" },
   dark: { fill: "#404040", line: "#171717" },
 } satisfies Record<Theme, { fill: string; line: string }>;
+
+// GeoJSON layer paint types (reference lines 1236–1237)
+export type MapFillPaint = NonNullable<MapLibreGL.FillLayerSpecification["paint"]>;
+export type MapLinePaint = NonNullable<MapLibreGL.LineLayerSpecification["paint"]>;
+
+/** A rendered feature with strongly-typed `properties`. */
+export type MapGeoJSONFeature<
+  P extends GeoJSON.GeoJsonProperties = GeoJSON.GeoJsonProperties,
+> = Omit<MapLibreGL.MapGeoJSONFeature, "properties"> & { properties: P };
+
+/** Event payload passed to MapGeoJSON interaction callbacks. */
+export type MapGeoJSONEvent<
+  P extends GeoJSON.GeoJsonProperties = GeoJSON.GeoJsonProperties,
+> = {
+  /** The feature under the cursor, with its typed GeoJSON properties. */
+  feature: MapGeoJSONFeature<P>;
+  /** Longitude of the cursor at the time of the event. */
+  longitude: number;
+  /** Latitude of the cursor at the time of the event. */
+  latitude: number;
+  /** The underlying MapLibre mouse event for advanced use cases. */
+  originalEvent: MapLibreGL.MapLayerMouseEvent;
+};
 
 // Arc types (reference lines 1525–1550)
 export type MapArcLinePaint = NonNullable<MapLibreGL.LineLayerSpecification["paint"]>;
