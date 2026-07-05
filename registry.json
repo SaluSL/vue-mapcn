@@ -1,0 +1,97 @@
+{
+  "$schema": "https://shadcn-vue.com/schema/registry.json",
+  "name": "vue-mapcn",
+  "homepage": "https://github.com/SaluSL/vue-mapcn",
+  "items": [
+    {
+      "name": "map",
+      "type": "registry:ui",
+      "title": "Map",
+      "description": "shadcn-style MapLibre map components for Vue — Map, markers, popups, routes, GeoJSON layers, and cluster layers.",
+      "dependencies": ["maplibre-gl", "@lucide/vue"],
+      "css": {
+        "@layer base": {
+          ".maplibregl-popup-content": {
+            "@apply bg-transparent! shadow-none! p-0! rounded-none!": {}
+          },
+          ".maplibregl-popup-tip": {
+            "@apply hidden!": {}
+          }
+        }
+      },
+      "files": [
+        { "path": "src/registry/map/index.ts", "type": "registry:ui", "target": "components/ui/map/index.ts" },
+        { "path": "src/registry/map/utils.ts", "type": "registry:ui", "target": "components/ui/map/utils.ts" },
+        { "path": "src/registry/map/composables.ts", "type": "registry:ui", "target": "components/ui/map/composables.ts" },
+        { "path": "src/registry/map/Map.vue", "type": "registry:ui", "target": "components/ui/map/Map.vue" },
+        { "path": "src/registry/map/MapMarker.vue", "type": "registry:ui", "target": "components/ui/map/MapMarker.vue" },
+        { "path": "src/registry/map/MarkerContent.vue", "type": "registry:ui", "target": "components/ui/map/MarkerContent.vue" },
+        { "path": "src/registry/map/MarkerLabel.vue", "type": "registry:ui", "target": "components/ui/map/MarkerLabel.vue" },
+        { "path": "src/registry/map/MarkerPopup.vue", "type": "registry:ui", "target": "components/ui/map/MarkerPopup.vue" },
+        { "path": "src/registry/map/MarkerTooltip.vue", "type": "registry:ui", "target": "components/ui/map/MarkerTooltip.vue" },
+        { "path": "src/registry/map/MapPopup.vue", "type": "registry:ui", "target": "components/ui/map/MapPopup.vue" },
+        { "path": "src/registry/map/MapControls.vue", "type": "registry:ui", "target": "components/ui/map/MapControls.vue" },
+        { "path": "src/registry/map/MapRoute.vue", "type": "registry:ui", "target": "components/ui/map/MapRoute.vue" },
+        { "path": "src/registry/map/MapArc.vue", "type": "registry:ui", "target": "components/ui/map/MapArc.vue" },
+        { "path": "src/registry/map/MapGeoJSON.vue", "type": "registry:ui", "target": "components/ui/map/MapGeoJSON.vue" },
+        { "path": "src/registry/map/MapClusterLayer.vue", "type": "registry:ui", "target": "components/ui/map/MapClusterLayer.vue" },
+        { "path": "src/registry/map/CompassButton.vue", "type": "registry:ui", "target": "components/ui/map/CompassButton.vue" },
+        { "path": "src/registry/map/ControlButton.vue", "type": "registry:ui", "target": "components/ui/map/ControlButton.vue" },
+        { "path": "src/registry/map/ControlGroup.vue", "type": "registry:ui", "target": "components/ui/map/ControlGroup.vue" },
+        { "path": "src/registry/map/DefaultLoader.vue", "type": "registry:ui", "target": "components/ui/map/DefaultLoader.vue" },
+        { "path": "src/registry/map/PopupCloseButton.vue", "type": "registry:ui", "target": "components/ui/map/PopupCloseButton.vue" }
+      ]
+    },
+    {
+      "name": "store-locator",
+      "type": "registry:block",
+      "title": "Store Locator",
+      "description": "Interactive store locator with sidebar search and MapLibre map.",
+      "dependencies": ["@lucide/vue"],
+      "registryDependencies": [
+        "https://raw.githubusercontent.com/SaluSL/vue-mapcn/main/public/r/map.json",
+        "input",
+        "sidebar"
+      ],
+      "files": [
+        { "path": "src/registry/blocks/store-locator/StoreLocator.vue", "type": "registry:component", "target": "components/blocks/store-locator/StoreLocator.vue" },
+        { "path": "src/registry/blocks/store-locator/data.ts", "type": "registry:component", "target": "components/blocks/store-locator/data.ts" },
+        { "path": "src/registry/blocks/store-locator/components/LocatorMap.vue", "type": "registry:component", "target": "components/blocks/store-locator/components/LocatorMap.vue" },
+        { "path": "src/registry/blocks/store-locator/components/StoreList.vue", "type": "registry:component", "target": "components/blocks/store-locator/components/StoreList.vue" }
+      ]
+    },
+    {
+      "name": "delivery-tracker",
+      "type": "registry:block",
+      "title": "Delivery Tracker",
+      "description": "Real-time delivery tracker with animated route and status cards.",
+      "dependencies": ["@lucide/vue"],
+      "registryDependencies": [
+        "https://raw.githubusercontent.com/SaluSL/vue-mapcn/main/public/r/map.json",
+        "card",
+        "badge",
+        "button"
+      ],
+      "files": [
+        { "path": "src/registry/blocks/delivery-tracker/DeliveryTracker.vue", "type": "registry:component", "target": "components/blocks/delivery-tracker/DeliveryTracker.vue" },
+        { "path": "src/registry/blocks/delivery-tracker/data.ts", "type": "registry:component", "target": "components/blocks/delivery-tracker/data.ts" }
+      ]
+    },
+    {
+      "name": "uptime-monitor",
+      "type": "registry:block",
+      "title": "Uptime Monitor",
+      "description": "Global edge-node uptime monitor with GeoJSON heatmap overlay.",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://raw.githubusercontent.com/SaluSL/vue-mapcn/main/public/r/map.json"
+      ],
+      "files": [
+        { "path": "src/registry/blocks/uptime-monitor/UptimeMonitor.vue", "type": "registry:component", "target": "components/blocks/uptime-monitor/UptimeMonitor.vue" },
+        { "path": "src/registry/blocks/uptime-monitor/data.ts", "type": "registry:component", "target": "components/blocks/uptime-monitor/data.ts" },
+        { "path": "src/registry/blocks/uptime-monitor/components/EdgeNodeMarker.vue", "type": "registry:component", "target": "components/blocks/uptime-monitor/components/EdgeNodeMarker.vue" },
+        { "path": "src/registry/blocks/uptime-monitor/components/StatusSidebar.vue", "type": "registry:component", "target": "components/blocks/uptime-monitor/components/StatusSidebar.vue" }
+      ]
+    }
+  ]
+}
