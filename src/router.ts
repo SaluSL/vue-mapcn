@@ -7,6 +7,7 @@ import Controls from "./pages/Controls.vue";
 import Routes from "./pages/Routes.vue";
 import Arcs from "./pages/Arcs.vue";
 import GeoJson from "./pages/GeoJson.vue";
+import Clusters from "./pages/Clusters.vue";
 
 const routes = [
   { path: "/", component: BasicMap, meta: { label: "Basic Map" } },
@@ -17,6 +18,7 @@ const routes = [
   { path: "/routes", component: Routes, meta: { label: "Routes" } },
   { path: "/arcs", component: Arcs, meta: { label: "Arcs" } },
   { path: "/geojson", component: GeoJson, meta: { label: "GeoJSON" } },
+  { path: "/clusters", component: Clusters, meta: { label: "Clusters" } },
 ];
 
 export const router = createRouter({

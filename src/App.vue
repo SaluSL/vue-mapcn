@@ -19,6 +19,7 @@ const navLinks = [
   { to: "/routes", label: "Routes" },
   { to: "/arcs", label: "Arcs" },
   { to: "/geojson", label: "GeoJSON" },
+  { to: "/clusters", label: "Clusters" },
 ];
 </script>
 

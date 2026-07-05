@@ -9,6 +9,7 @@ export { default as MapControls } from "./MapControls.vue";
 export { default as MapRoute } from "./MapRoute.vue";
 export { default as MapArc } from "./MapArc.vue";
 export { default as MapGeoJSON } from "./MapGeoJSON.vue";
+export { default as MapClusterLayer } from "./MapClusterLayer.vue";
 export { useMap } from "./composables";
 export type { MapViewport, MapStyleOption, Theme } from "./utils";
 export type { MapArcDatum, MapArcEvent, MapArcLinePaint, MapArcLineLayout } from "./utils";
